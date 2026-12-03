@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IELTS 8-BIT" />
+  <title>IELTS LOG 8-BIT — Sổ Tay Lỗi Sai & Tự Học 4 Kỹ Năng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4eedc;
+      --surface: #fffdf5;
+      --surface-2: #ebe2c8;
+      --border: #1e1b18;
+      --text: #1e1b18;
+      --text-muted: #5c5346;
+      --accent: #d94e34;
+      --accent-hover: #b83b24;
+      --blue: #2b59c3;
+      --green: #2a7b4f;
+      --amber: #c97a16;
+      --purple: #6b46c1;
+      --danger: #c53030;
+      --shadow: 4px 4px 0px #1e1b18;
+      --shadow-sm: 2px 2px 0px #1e1b18;
+      --font-pixel: 'Press Start 2P', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #151722;
+      --surface: #1f2335;
+      --surface-2: #292e42;
+      --border: #0a0b10;
+      --text: #e6e9f2;
+      --text-muted: #9aa5ce;
+      --accent: #ff6b57;
+      --accent-hover: #e5533f;
+      --blue: #659bff;
+      --green: #4fd68d;
+      --amber: #f5b342;
+      --purple: #b388ff;
+      --danger: #ff5c77;
+      --shadow: 4px 4px 0px #090a0f;
+      --shadow-sm: 2px 2px 0px #090a0f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pixel grid subtle background */
+    body {
+      background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    [data-theme="dark"] body {
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    }
+
+    /* Layout */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.06s, box-shadow 0.06s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: var(--surface-2); }
+    .nav-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--border);
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s, box-shadow 0.06s;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--border);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-width: 2px; }
+
+    /* Panels / Cards */
+    .panel {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 3px dashed var(--border);
+    }
+    .panel-title {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Forms */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    input[type="text"], input[type="date"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      box-shadow: inset 0 0 0 2px var(--blue);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* Dropzone for Images */
+    .dropzone {
+      border: 3px dashed var(--border);
+      background: var(--surface-2);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .dropzone.dragover { background: rgba(43, 89, 195, 0.15); border-color: var(--blue); }
+    .thumb-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .thumb-item {
+      position: relative;
+      border: 2px solid var(--border);
+      background: #000;
+      width: 110px;
+      height: 85px;
+      overflow: hidden;
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: var(--danger);
+      color: #fff;
+      border: 2px solid var(--border);
+      width: 22px;
+      height: 22px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Table (5 Columns) */
+    .table-wrap {
+      overflow-x: auto;
+      border: 3px solid var(--border);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    th {
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 3px solid var(--border);
+      border-right: 2px solid var(--border);
+    }
+    th:last-child { border-right: none; }
+    td {
+      padding: 10px;
+      border-bottom: 2px solid var(--border);
+      border-right: 2px solid var(--border);
+      vertical-align: top;
+      font-size: 13.5px;
+    }
+    td:last-child { border-right: none; }
+    tbody tr { cursor: pointer; transition: background 0.1s; }
+    tbody tr:hover { background: var(--surface-2); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+    .badge-reading { background: #dbeafe; color: #1e3a8a; }
+    .badge-listening { background: #ede9fe; color: #4c1d95; }
+    .badge-writing { background: #fef3c7; color: #78350f; }
+    .badge-speaking { background: #dcfce7; color: #14532d; }
+
+    .status-unsolved { background: #fee2e2; color: #991b1b; }
+    .status-review { background: #fef3c7; color: #92400e; }
+    .status-mastered { background: #dcfce7; color: #166534; }
+
+    [data-theme="dark"] .badge-reading { background: #1e3a8a; color: #dbeafe; }
+    [data-theme="dark"] .badge-listening { background: #4c1d95; color: #ede9fe; }
+    [data-theme="dark"] .badge-writing { background: #78350f; color: #fef3c7; }
+    [data-theme="dark"] .badge-speaking { background: #14532d; color: #dcfce7; }
+    [data-theme="dark"] .status-unsolved { background: #7f1d1d; color: #fecaca; }
+    [data-theme="dark"] .status-review { background: #78350f; color: #fde68a; }
+    [data-theme="dark"] .status-mastered { background: #14532d; color: #bbf7d0; }
+
+    .ans-diff {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ans-wrong { color: var(--danger); text-decoration: line-through; }
+    .ans-right { color: var(--green); }
+
+    /* Timer Box */
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #111;
+      color: #5cff8d;
+      font-family: var(--font-pixel);
+      font-size: 16px;
+      padding: 10px 14px;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--border);
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 3px solid var(--border);
+    }
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Detail 9-field grid */
+    .detail-box {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .detail-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Chat Box inside Detail Modal */
+    .chat-box {
+      border: 3px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      margin-top: 14px;
+    }
+    .chat-header {
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--border);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .chat-messages {
+      padding: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      max-width: 90%;
+      white-space: pre-wrap;
+      font-size: 13.5px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--blue);
+      color: #fff;
+    }
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-top: 2px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    /* Feedback / Evaluation Cards */
+    .eval-card {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .mistake-extract-item {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--border);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 16px;
+      border: 3px solid var(--accent);
+      box-shadow: var(--shadow);
+      z-index: 2000;
+      display: none;
+      max-width: 90vw;
+    }
+    .toast.show { display: block; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2500;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 94vh; border: 3px solid #fff; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 14px; }
+    .flex-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .spacer { flex: 1; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .rec-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: #ff2e4c;
+      border: 1px solid #000;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.15; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">8B</div>
+        <div>
+          <div class="brand-title">IELTS LOG 8-BIT</div>
+          <div class="brand-sub">Sổ tay lỗi sai 4 kỹ năng &amp; Tự học cùng AI</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btnExportQuick" title="Xuất file sao lưu sang thiết bị khác">⬇ Xuất Backup</button>
+        <button class="btn btn-sm" id="btnImportQuick" title="Nhập file sao lưu từ thiết bị khác">⬆ Nhập Backup</button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" />
+        <button class="btn btn-sm" id="btnThemeToggle">☀ Sáng / Tối</button>
+        <button class="btn btn-sm btn-blue" id="btnOpenSettings">⚙ Cài đặt AI</button>
+      </div>
+    </header>
+
+    <!-- MAIN NAV -->
+    <nav class="nav-bar" id="mainNav">
+      <button class="nav-btn active" data-view="log">📋 KHO LỖI SAI (<span id="totalCount">0</span>)</button>
+      <button class="nav-btn" data-view="rl">📖 NHẬP LỖI READ / LISTEN</button>
+      <button class="nav-btn" data-view="writing">✍ LUYỆN WRITING</button>
+      <button class="nav-btn" data-view="speaking">🎙 LUYỆN SPEAKING</button>
+    </nav>
+
+    <!-- ==================== VIEW 1: MISTAKE LOG ==================== -->
+    <section id="view-log" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">KHO LỖI SAI (BẢNG 5 CỘT — BẤM VÀO DÒNG ĐỂ XEM 9 TRƯỜNG &amp; CHAT AI)</div>
+          <div class="flex-row">
+            <button class="btn btn-sm btn-primary" onclick="switchView('rl')">+ Thêm lỗi Read/Listen</button>
+          </div>
+        </div>
+
+        <!-- Skill Sub-tabs -->
+        <div class="flex-row" style="margin-bottom: 12px;" id="logSkillTabs">
+          <button class="btn btn-sm btn-primary" data-skill="all">Tất cả</button>
+          <button class="btn btn-sm" data-skill="Reading">Reading</button>
+          <button class="btn btn-sm" data-skill="Listening">Listening</button>
+          <button class="btn btn-sm" data-skill="Writing">Writing</button>
+          <button class="btn btn-sm" data-skill="Speaking">Speaking</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <input type="text" id="filterSearch" placeholder="Tìm đề, từ vựng, bài học..." />
+          <select id="filterErrorType">
+            <option value="">-- Tất cả loại lỗi --</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">-- Tất cả trạng thái --</option>
+            <option value="Chưa hiểu">Chưa hiểu</option>
+            <option value="Cần xem lại">Cần xem lại</option>
+            <option value="Đã nắm vững">Đã nắm vững</option>
+          </select>
+          <input type="date" id="filterDate" title="Lọc theo ngày" />
+        </div>
+
+        <!-- 5-Column Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 105px;">1. Ngày</th>
+                <th style="width: 210px;">2. Đề và câu</th>
+                <th style="width: 190px;">3. Đáp án của tôi → Đúng</th>
+                <th style="width: 165px;">4. Loại lỗi</th>
+                <th>5. Bài học rút ra</th>
+              </tr>
+            </thead>
+            <tbody id="mistakeTableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyLogState" class="empty-state hidden">
+          Chưa có lỗi sai nào khớp bộ lọc. Hãy thêm lỗi Reading/Listening hoặc luyện Writing/Speaking để bắt đầu lưu trữ.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: READING / LISTENING LOGGER ==================== -->
+    <section id="view-rl" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">NHẬP LỖI READING &amp; LISTENING (ẢNH HOẶC VĂN BẢN)</div>
+          <span class="muted">Mẹo: Chụp màn hình từ web khác rồi bấm <strong>Ctrl+V</strong> ngay tại đây để dán ảnh!</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="field">
+            <label>Kỹ năng</label>
+            <select id="rlSkill">
+              <option value="Reading">Reading</option>
+              <option value="Listening">Listening</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ngày làm bài</label>
+            <input type="date" id="rlDate" />
+          </div>
+          <div class="field">
+            <label>Nguồn đề &amp; Câu số</label>
+            <input type="text" id="rlSource" placeholder="VD: Cam 18 Test 2 - Q14" />
+          </div>
+          <div class="field">
+            <label>Dạng câu hỏi (Tùy chọn)</label>
+            <input type="text" id="rlQType" placeholder="VD: T/F/NG, Matching Headings..." />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Đáp án của tôi</label>
+            <input type="text" id="rlMyAns" placeholder="VD: FALSE / B / environment" />
+          </div>
+          <div class="field">
+            <label>Đáp án đúng</label>
+            <input type="text" id="rlCorrectAns" placeholder="VD: NOT GIVEN / D / environmental" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ảnh đề bài / Đoạn văn / Câu hỏi (Hỗ trợ nhiều ảnh — Kéo thả, Chọn file hoặc Ctrl+V)</label>
+          <div class="dropzone" id="rlDropzone">
+            <div>📷 Bấm để chọn ảnh, kéo thả ảnh vào đây, hoặc nhấn <strong>Ctrl+V</strong> để dán ảnh chụp màn hình</div>
+            <div class="muted mt-2">Ảnh tự động nén nhẹ để sao lưu nhanh giữa Laptop, iPad và Điện thoại.</div>
+            <input type="file" id="rlImageInput" accept="image/*" multiple class="hidden" />
+          </div>
+          <div class="thumb-list" id="rlThumbList"></div>
+        </div>
+
+        <div class="field">
+          <label>Hoặc dán Văn bản (Câu hỏi / Đoạn trích / Transcript — có thể kết hợp với ảnh)</label>
+          <textarea id="rlText" rows="5" placeholder="Dán câu hỏi, đoạn văn chứa đáp án hoặc transcript vào đây..."></textarea>
+        </div>
+
+        <div class="flex-row">
+          <button class="btn btn-primary" id="btnAnalyzeRL">✨ AI Phân Tích &amp; Lưu Vào Kho Lỗi</button>
+          <button class="btn" id="btnSaveManualRL">💾 Lưu Nhanh (Không gọi AI)</button>
+          <button class="btn btn-sm" id="btnClearRL">Xóa form</button>
+          <span id="rlLoadingMsg" class="muted hidden">⏳ Đang gửi ảnh/văn bản cho AI phân tích bẫy &amp; từ vựng...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WRITING PRACTICE ==================== -->
+    <section id="view-writing" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">LUYỆN WRITING TRỰC TIẾP &amp; CHẤM BÓC TÁCH LỖI</div>
+          <div class="flex-row">
+            <div class="timer-box" id="wTimerDisplay">40:00</div>
+            <button class="btn btn-sm" onclick="setWritingTimer(20)">20p (Task 1)</button>
+            <button class="btn btn-sm" onclick="setWritingTimer(40)">40p (Task 2)</button>
+            <button class="btn btn-sm btn-green" id="btnWTimerToggle">▶ Bắt đầu</button>
+            <button class="btn btn-sm" id="btnWTimerReset">↺</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Loại bài</label>
+            <select id="wTaskType">
+              <option value="Task 2">Writing Task 2 (Essay)</option>
+              <option value="Task 1">Writing Task 1 (Academic Report)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Chủ đề (để AI tạo đề nếu cần)</label>
+            <input type="text" id="wTopicHint" placeholder="VD: Education, Environment, Technology..." />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <label>&nbsp;</label>
+            <button class="btn btn-blue" id="btnGenWritingPrompt">🎲 AI Tạo Đề Mới</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Đề bài Writing (Tự dán đề hoặc bấm AI Tạo Đề)</label>
+          <textarea id="wPrompt" rows="3" placeholder="Dán đề bài Writing Task 1 hoặc Task 2 tại đây..."></textarea>
+        </div>
+
+        <div class="field">
+          <div class="flex-row" style="justify-content: space-between;">
+            <label>Bài viết của bạn</label>
+            <span class="badge" id="wWordCount">0 từ</span>
+          </div>
+          <textarea id="wEssay" rows="11" placeholder="Viết bài làm của bạn ở đây..."></textarea>
+        </div>
+
+        <div class="flex-row">
+          <button class="btn btn-primary" id="btnGradeWriting">✨ Nộp Bài — AI Chấm &amp; Bóc Tách Lỗi</button>
+          <button class="btn btn-sm" id="btnClearWriting">Xóa bài</button>
+          <span id="wLoadingMsg" class="muted hidden">⏳ AI đang chấm bài và bóc tách các lỗi sai...</span>
+        </div>
+
+        <div id="wResultArea" class="hidden mt-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: SPEAKING PRACTICE ==================== -->
+    <section id="view-speaking" class="view-section hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">LUYỆN SPEAKING (THU ÂM NGHE TRỰC TIẾP + TRANSCRIPT)</div>
+          <div class="flex-row">
+            <div class="timer-box" id="sTimerDisplay">02:00</div>
+            <button class="btn btn-sm" onclick="setSpeakingTimer(60)">1p (Chuẩn bị)</button>
+            <button class="btn btn-sm" onclick="setSpeakingTimer(120)">2p (Part 2)</button>
+            <button class="btn btn-sm btn-green" id="btnSTimerToggle">▶ Bắt đầu</button>
+            <button class="btn btn-sm" id="btnSTimerReset">↺</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Phần thi</label>
+            <select id="sPart">
+              <option value="Part 1">Speaking Part 1</option>
+              <option value="Part 2">Speaking Part 2 (Cue Card)</option>
+              <option value="Part 3">Speaking Part 3 (Discussion)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Chủ đề (tùy chọn)</label>
+            <input type="text" id="sTopicHint" placeholder="VD: Work, Hometown, AI, Travel..." />
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <label>&nbsp;</label>
+            <button class="btn btn-blue" id="btnGenSpeakingPrompt">🎲 AI Tạo Đề Speaking</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Đề bài Speaking (Tự nhập hoặc bấm AI Tạo Đề)</label>
+          <textarea id="sPrompt" rows="3" placeholder="Nhập câu hỏi hoặc Cue Card Speaking tại đây..."></textarea>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">GHI ÂM GIỌNG NÓI (AI SẼ NGHE TRỰC TIẾP FILE ÂM THANH &amp; XUẤT TRANSCRIPT)</div>
+          <div class="flex-row mt-2">
+            <button class="btn btn-danger" id="btnRecStart">🎙 Bắt đầu ghi âm</button>
+            <button class="btn" id="btnRecStop" disabled>⏹ Dừng ghi âm</button>
+            <span id="recStatus" class="muted">Sẵn sàng thu âm (cần cấp quyền Micro trên trình duyệt)</span>
+          </div>
+          <div id="sAudioPreviewWrap" class="hidden mt-3">
+            <audio id="sAudioPlayer" controls style="width: 100%;"></audio>
+          </div>
+        </div>
+
+        <div class="flex-row mt-3">
+          <button class="btn btn-primary" id="btnGradeSpeaking" disabled>✨ AI Nghe Chấm Phát Âm + Xuất Transcript &amp; Lỗi</button>
+          <span id="sLoadingMsg" class="muted hidden">⏳ AI đang nghe file âm thanh, chép transcript và phân tích lỗi...</span>
+        </div>
+
+        <div id="sResultArea" class="hidden mt-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== DETAIL MODAL (9 FIELDS + CHAT) ==================== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="flex-row">
+          <span class="badge" id="dSkillBadge">Reading</span>
+          <strong style="font-family: var(--font-mono);" id="dHeaderTitle">Chi tiết lỗi sai</strong>
+        </div>
+        <div class="flex-row">
+          <select id="dStatusSelect" style="width: auto; padding: 5px 8px; font-size: 12px;">
+            <option value="Chưa hiểu">Chưa hiểu</option>
+            <option value="Cần xem lại">Cần xem lại</option>
+            <option value="Đã nắm vững">Đã nắm vững</option>
+          </select>
+          <button class="btn btn-sm btn-danger" id="btnDeleteMistake">🗑 Xóa</button>
+          <button class="btn btn-sm" onclick="closeModal('detailModal')">✕ Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal" style="max-width: 620px;">
+      <div class="modal-head">
+        <div class="panel-title">CÀI ĐẶT AI &amp; ĐỒNG BỘ (CÁCH 1)</div>
+        <button class="btn btn-sm" onclick="closeModal('settingsModal')">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Gemini API Key (Lấy miễn phí tại aistudio.google.com)</label>
+          <input type="password" id="cfgApiKey" placeholder="AIzaSy..." />
+          <span class="muted">Khóa chỉ lưu cục bộ trên trình duyệt máy bạn, không gửi đi đâu ngoài máy chủ Google Gemini.</span>
+        </div>
+        <div class="field">
+          <label>Mô hình Gemini</label>
+          <select id="cfgModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh, hỗ trợ Ảnh + Audio Speaking — Khuyên dùng)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Phân tích sâu hơn, chậm hơn chút)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng)</option>
+          </select>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-primary" id="btnSaveSettings">💾 Lưu Cài Đặt</button>
+        </div>
+
+        <hr style="margin: 18px 0; border: none; border-top: 3px dashed var(--border);" />
+
+        <div class="detail-label">ĐỒNG BỘ GIỮA LAPTOP, IPAD &amp; ĐIỆN THOẠI</div>
+        <p class="muted" style="margin-bottom: 10px;">
+          Học xong trên máy này, bấm <strong>Xuất file Backup (.json)</strong> lưu vào Google Drive / iCloud. Sang máy khác mở web lên và bấm <strong>Nhập file Backup</strong> để đồng bộ toàn bộ lỗi sai, ảnh chụp, ghi âm và lịch sử chat AI.
+        </p>
+        <div class="flex-row">
+          <button class="btn btn-green" onclick="exportBackup()">⬇ Xuất Backup (.json)</button>
+          <button class="btn btn-blue" onclick="document.getElementById('importFileInput').click()">⬆ Nhập Backup (.json)</button>
+          <button class="btn btn-danger btn-sm" id="btnNukeAll">⚠ Xóa toàn bộ dữ liệu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. CONSTANTS & ERROR TAXONOMY
+    ===================================================================== */
+    const ERROR_TYPES = {
+      Reading: [
+        'Lỗi từ vựng',
+        'Lỗi định vị',
+        'Bẫy paraphrase',
+        'Hiểu sai nghĩa',
+        'Lỗi logic T/F/NG',
+        'Lỗi hết giờ',
+        'Lỗi bất cẩn'
+      ],
+      Listening: [
+        'Lỗi nghe âm/nối âm',
+        'Lỗi chính tả/số ít-nhiều',
+        'Bẫy đánh lạc hướng (Distractor)',
+        'Bẫy paraphrase',
+        'Mất tập trung/Lỡ nhịp',
+        'Lỗi giới hạn từ'
+      ],
+      Writing: [
+        'Task Response / Achievement',
+        'Coherence & Cohesion',
+        'Lexical Resource (Từ vựng)',
+        'Grammatical Range & Accuracy (Ngữ pháp)'
+      ],
+      Speaking: [
+        'Phát âm & Ngữ điệu (Pronunciation)',
+        'Độ trôi chảy (Fluency)',
+        'Từ vựng (Lexical Resource)',
+        'Ngữ pháp (Grammar)'
+      ]
+    };
+
+    const ALL_ERROR_TYPES = Array.from(new Set(Object.values(ERROR_TYPES).flat()));
+
+    /* =====================================================================
+       2. INDEXEDDB STORAGE (Large capacity for images, audio & chat logs)
+    ===================================================================== */
+    const DB_NAME = 'IELTS_LOG_8BIT_DB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'mistakes';
+    let db = null;
+    let mistakesCache = [];
+    let currentSkillFilter = 'all';
+    let currentDetailId = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) {
+            d.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGetAll() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function dbPut(item) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function dbDelete(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function dbClear() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function refreshCache() {
+      mistakesCache = await dbGetAll();
+      mistakesCache.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById('totalCount').textContent = mistakesCache.length;
+      renderTable();
+    }
+
+    /* =====================================================================
+       3. SETTINGS & THEME
+    ===================================================================== */
+    function getConfig() {
+      return {
+        apiKey: localStorage.getItem('ielts8_apiKey') || '',
+        model: localStorage.getItem('ielts8_model') || 'gemini-2.5-flash',
+        theme: localStorage.getItem('ielts8_theme') || 'light'
+      };
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('ielts8_theme', theme);
+    }
+
+    function showToast(msg, duration = 3000) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), duration);
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       4. GEMINI API HELPER
+    ===================================================================== */
+    async function callGemini(parts, expectJson = false) {
+      const { apiKey, model } = getConfig();
+      if (!apiKey) {
+        openModal('settingsModal');
+        throw new Error('Vui lòng nhập Gemini API Key trong Cài đặt trước.');
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: expectJson ? { responseMimeType: 'application/json', temperature: 0.3 } : { temperature: 0.4 }
+      };
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `Lỗi API (${res.status})`);
+      }
+      const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
+      if (!expectJson) return text;
+      return parseJsonRobust(text);
+    }
+
+    function parseJsonRobust(text) {
+      try { return JSON.parse(text); } catch (_) {}
+      const match = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (match) {
+        try { return JSON.parse(match[1].trim()); } catch (_) {}
+      }
+      const firstBrace = text.indexOf('{');
+      const lastBrace = text.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1) {
+        return JSON.parse(text.slice(firstBrace, lastBrace + 1));
+      }
+      throw new Error('AI trả về định dạng chưa chuẩn JSON. Hãy thử bấm lại.');
+    }
+
+    /* =====================================================================
+       5. NAVIGATION & MODALS
+    ===================================================================== */
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      document.querySelectorAll('#mainNav .nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewName);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    /* =====================================================================
+       6. MISTAKE LOG TABLE (5 COLUMNS) & FILTERS
+    ===================================================================== */
+    function populateErrorTypeFilter() {
+      const sel = document.getElementById('filterErrorType');
+      const prev = sel.value;
+      const list = currentSkillFilter === 'all' ? ALL_ERROR_TYPES : (ERROR_TYPES[currentSkillFilter] || ALL_ERROR_TYPES);
+      sel.innerHTML = '<option value="">-- Tất cả loại lỗi --</option>' +
+        list.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      if (list.includes(prev)) sel.value = prev;
+    }
+
+    function getStatusClass(status) {
+      if (status === 'Đã nắm vững') return 'status-mastered';
+      if (status === 'Cần xem lại') return 'status-review';
+      return 'status-unsolved';
+    }
+
+    function renderTable() {
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const errType = document.getElementById('filterErrorType').value;
+      const status = document.getElementById('filterStatus').value;
+      const dateVal = document.getElementById('filterDate').value;
+
+      const filtered = mistakesCache.filter(m => {
+        if (currentSkillFilter !== 'all' && m.skill !== currentSkillFilter) return false;
+        if (errType && m.errorType !== errType) return false;
+        if (status && m.status !== status) return false;
+        if (dateVal && m.date !== dateVal) return false;
+        if (q) {
+          const hay = [m.source, m.questionType, m.myAnswer, m.correctAnswer, m.errorType, m.lesson, m.trapAnalysis, m.paraphraseTable].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('mistakeTableBody');
+      const empty = document.getElementById('emptyLogState');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(m => {
+        const skillCls = 'badge-' + (m.skill || 'Reading').toLowerCase();
+        const stCls = getStatusClass(m.status);
+        const mediaBadges = (m.images?.length ? ` 📷${m.images.length}` : '') + (m.audioDataUrl ? ' 🎙' : '') + (m.chat?.length ? ` 💬${m.chat.length}` : '');
+        return `
+          <tr onclick="openDetail('${m.id}')">
+            <td>
+              <div style="font-family:var(--font-mono);font-size:12px;">${escapeHtml(m.date || '')}</div>
+              <div class="mt-2"><span class="badge ${skillCls}">${escapeHtml(m.skill)}</span></div>
+              <div class="mt-2"><span class="badge ${stCls}">${escapeHtml(m.status || 'Chưa hiểu')}</span></div>
+            </td>
+            <td>
+              <strong>${escapeHtml(m.source || 'Chưa ghi nguồn')}</strong>
+              ${m.questionType ? `<div class="muted">${escapeHtml(m.questionType)}</div>` : ''}
+              ${mediaBadges ? `<div class="muted" style="font-family:var(--font-mono);margin-top:4px;">${mediaBadges}</div>` : ''}
+            </td>
+            <td>
+              <div class="ans-diff">
+                <span class="ans-wrong">${escapeHtml(m.myAnswer || '—')}</span>
+                <div style="margin:2px 0;">→ <span class="ans-right">${escapeHtml(m.correctAnswer || '—')}</span></div>
+              </div>
+            </td>
+            <td><span class="badge">${escapeHtml(m.errorType || 'Chưa phân loại')}</span></td>
+            <td>${escapeHtml(m.lesson || '')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       7. DETAIL MODAL (9 FIELDS + MEDIA + DEDICATED AI CHAT)
+    ===================================================================== */
+    function openDetail(id) {
+      const m = mistakesCache.find(x => x.id === id);
+      if (!m) return;
+      currentDetailId = id;
+
+      const skillBadge = document.getElementById('dSkillBadge');
+      skillBadge.textContent = m.skill;
+      skillBadge.className = 'badge badge-' + (m.skill || 'Reading').toLowerCase();
+      document.getElementById('dHeaderTitle').textContent = `${m.source || 'Chi tiết lỗi'} (${m.date || ''})`;
+      document.getElementById('dStatusSelect').value = m.status || 'Chưa hiểu';
+
+      const body = document.getElementById('detailModalBody');
+      const imagesHtml = m.images?.length ? `
+        <div class="detail-box">
+          <div class="detail-label">ẢNH ĐÍNH KÈM (BẤM ĐỂ PHÓNG TO)</div>
+          <div class="thumb-list">
+            ${m.images.map(src => `<div class="thumb-item"><img src="${src}" onclick="openLightbox('${src}')" /></div>`).join('')}
+          </div>
+        </div>` : '';
+
+      const audioHtml = m.audioDataUrl ? `
+        <div class="detail-box">
+          <div class="detail-label">BẢN GHI ÂM SPEAKING GỐC</div>
+          <audio controls src="${m.audioDataUrl}" style="width:100%;margin-top:6px;"></audio>
+        </div>` : '';
+
+      const contextHtml = m.rawContext ? `
+        <div class="detail-box">
+          <div class="detail-label">NGỮ CẢNH / CÂU HỎI / TRANSCRIPT GỐC</div>
+          <div style="white-space:pre-wrap;font-size:13px;">${escapeHtml(m.rawContext)}</div>
+        </div>` : '';
+
+      const chatHtml = (m.chat || []).map(c =>
+        `<div class="msg ${c.role === 'user' ? 'msg-user' : 'msg-ai'}">${escapeHtml(c.text)}</div>`
+      ).join('') || '<div class="muted">Chưa có câu hỏi thêm. Bạn có thể hỏi bất kỳ chỗ nào chưa hiểu về lỗi này bằng tiếng Việt.</div>';
+
+      body.innerHTML = `
+        <div class="grid-3">
+          <div class="detail-box">
+            <div class="detail-label">1. NGÀY &amp; 2. NGUỒN ĐỀ</div>
+            <strong>${escapeHtml(m.date || '')}</strong> — ${escapeHtml(m.source || '')}
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">3. DẠNG CÂU HỎI / PART &amp; 4. CÂU SỐ</div>
+            ${escapeHtml(m.questionType || '—')} ${m.questionNumber ? `(${escapeHtml(m.questionNumber)})` : ''}
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">LOẠI LỖI CHẨN ĐOÁN</div>
+            <span class="badge">${escapeHtml(m.errorType || '—')}</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="detail-box">
+            <div class="detail-label">5. ĐÁP ÁN / CÂU CỦA TÔI</div>
+            <div class="ans-wrong" style="font-weight:600;">${escapeHtml(m.myAnswer || '—')}</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">6. ĐÁP ÁN ĐÚNG / CÂU SỬA</div>
+            <div class="ans-right" style="font-weight:600;">${escapeHtml(m.correctAnswer || '—')}</div>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">BÀI HỌC RÚT RA (TÓM TẮT 5 CỘT)</div>
+          <div>${escapeHtml(m.lesson || '—')}</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">7. NGUYÊN NHÂN SAI / PHÂN TÍCH BẪY CHI TIẾT</div>
+          <div style="white-space:pre-wrap;">${escapeHtml(m.trapAnalysis || '—')}</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="detail-box">
+            <div class="detail-label">8. BẢNG PARAPHRASE / TỪ VỰNG B2–C2</div>
+            <div style="white-space:pre-wrap;font-family:var(--font-mono);font-size:12.5px;">${escapeHtml(m.paraphraseTable || '—')}</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">9. HÀNH ĐỘNG KHẮC PHỤC</div>
+            <div style="white-space:pre-wrap;">${escapeHtml(m.remedy || '—')}</div>
+          </div>
+        </div>
+
+        ${imagesHtml}
+        ${audioHtml}
+        ${contextHtml}
+
+        <div class="chat-box">
+          <div class="chat-header">💬 HỎI ĐÁP THÊM VỚI AI VỀ LỖI NÀY (LƯU CỐ ĐỊNH THEO LỖI)</div>
+          <div class="chat-messages" id="dChatMessages">${chatHtml}</div>
+          <div class="chat-input-row">
+            <input type="text" id="dChatInput" placeholder="VD: Tại sao câu này là NOT GIVEN chứ không phải FALSE?" onkeydown="if(event.key==='Enter') sendDetailChat()" />
+            <button class="btn btn-blue btn-sm" id="btnSendChat" onclick="sendDetailChat()">Gửi</button>
+          </div>
+        </div>
+      `;
+
+      openModal('detailModal');
+      const box = document.getElementById('dChatMessages');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendDetailChat() {
+      const m = mistakesCache.find(x => x.id === currentDetailId);
+      const input = document.getElementById('dChatInput');
+      const btn = document.getElementById('btnSendChat');
+      const q = input.value.trim();
+      if (!m || !q) return;
+
+      input.value = '';
+      btn.disabled = true;
+      m.chat = m.chat || [];
+      m.chat.push({ role: 'user', text: q });
+      await dbPut(m);
+      openDetail(m.id);
+
+      try {
+        const historyText = m.chat.map(c => `${c.role === 'user' ? 'Học viên' : 'Giáo viên AI'}: ${c.text}`).join('\n');
+        const prompt = `Bạn là giáo viên IELTS chuyên môn cao. Giải thích bằng TIẾNG VIỆT (giữ nguyên từ vựng/thuật ngữ tiếng Anh), ngắn gọn, sắc bén, đi thẳng vào câu hỏi của học viên.
+Ngữ cảnh lỗi sai:
+- Kỹ năng: ${m.skill}
+- Nguồn đề: ${m.source} (${m.questionType || ''})
+- Đáp án của học viên: ${m.myAnswer}
+- Đáp án đúng: ${m.correctAnswer}
+- Loại lỗi: ${m.errorType}
+- Phân tích trước đó: ${m.trapAnalysis}
+- Ngữ cảnh gốc: ${m.rawContext || '(xem ảnh đính kèm nếu có)'}
+
+Lịch sử hội thoại:
+${historyText}
+
+Hãy trả lời câu hỏi mới nhất của học viên:`;
+
+        const parts = [{ text: prompt }];
+        if (m.images?.length) {
+          for (const dataUrl of m.images.slice(0, 3)) {
+            const [meta, b64] = dataUrl.split(',');
+            const mime = meta.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+            parts.push({ inline_data: { mime_type: mime, data: b64 } });
+          }
+        }
+
+        const reply = await callGemini(parts, false);
+        m.chat.push({ role: 'ai', text: reply.trim() });
+        await dbPut(m);
+        await refreshCache();
+        openDetail(m.id);
+      } catch (err) {
+        showToast('Lỗi AI: ' + err.message, 4000);
+      } finally {
+        const b = document.getElementById('btnSendChat');
+        if (b) b.disabled = false;
+      }
+    }
+
+    /* =====================================================================
+       8. READING & LISTENING INPUT (IMAGE PASTE/COMPRESS + AI ANALYZE)
+    ===================================================================== */
+    let rlImages = [];
+
+    function compressImageFile(file, maxWidth = 1200, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleRLFiles(files) {
+      for (const f of files) {
+        if (!f.type.startsWith('image/')) continue;
+        const compressed = await compressImageFile(f);
+        rlImages.push(compressed);
+      }
+      renderRLThumbs();
+    }
+
+    function renderRLThumbs() {
+      const list = document.getElementById('rlThumbList');
+      list.innerHTML = rlImages.map((src, idx) => `
+        <div class="thumb-item">
+          <img src="${src}" onclick="openLightbox('${src}')" />
+          <button class="thumb-del" onclick="removeRLImg(${idx})" title="Xóa ảnh">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeRLImg(idx) {
+      rlImages.splice(idx, 1);
+      renderRLThumbs();
+    }
+
+    function clearRLForm() {
+      document.getElementById('rlSource').value = '';
+      document.getElementById('rlQType').value = '';
+      document.getElementById('rlMyAns').value = '';
+      document.getElementById('rlCorrectAns').value = '';
+      document.getElementById('rlText').value = '';
+      rlImages = [];
+      renderRLThumbs();
+    }
+
+    async function saveRL(useAI) {
+      const skill = document.getElementById('rlSkill').value;
+      const date = document.getElementById('rlDate').value || todayISO();
+      const source = document.getElementById('rlSource').value.trim() || `${skill} ${date}`;
+      const qType = document.getElementById('rlQType').value.trim();
+      const myAns = document.getElementById('rlMyAns').value.trim();
+      const correctAns = document.getElementById('rlCorrectAns').value.trim();
+      const rawText = document.getElementById('rlText').value.trim();
+
+      if (!rawText && !rlImages.length && !myAns && !correctAns) {
+        showToast('Hãy nhập ít nhất ảnh, văn bản hoặc đáp án trước khi lưu.');
+        return;
+      }
+
+      const allowedTypes = ERROR_TYPES[skill];
+
+      if (!useAI) {
+        const item = {
+          id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          createdAt: Date.now(),
+          skill, date, source,
+          questionType: qType,
+          questionNumber: '',
+          myAnswer: myAns,
+          correctAnswer: correctAns,
+          errorType: allowedTypes[0],
+          lesson: 'Tự lưu nhanh — bấm vào để bổ sung hoặc hỏi AI.',
+          trapAnalysis: '',
+          paraphraseTable: '',
+          remedy: '',
+          rawContext: rawText,
+          images: [...rlImages],
+          status: 'Cần xem lại',
+          chat: []
+        };
+        await dbPut(item);
+        await refreshCache();
+        clearRLForm();
+        showToast('Đã lưu lỗi vào Kho lỗi sai!');
+        switchView('log');
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeRL');
+      const loading = document.getElementById('rlLoadingMsg');
+      btn.disabled = true;
+      loading.classList.remove('hidden');
+
+      try {
+        const prompt = `Đóng vai giáo viên IELTS chuyên môn cao. Phân tích nguyên nhân học viên làm sai câu hỏi IELTS ${skill} dưới đây (dựa trên văn bản và/hoặc ảnh chụp màn hình đính kèm).
+Thông tin học viên cung cấp:
+- Kỹ năng: ${skill}
+- Nguồn đề & câu: ${source}
+- Dạng câu hỏi (nếu có): ${qType || '(hãy tự nhận diện từ ảnh/văn bản)'}
+- Đáp án của học viên: ${myAns || '(xem trong ảnh/văn bản)'}
+- Đáp án đúng: ${correctAns || '(xem trong ảnh/văn bản)'}
+- Văn bản bổ sung: ${rawText || '(không có, đọc trực tiếp từ ảnh)'}
+
+QUY ĐỊNH BẮT BUỘC:
+1. Giải thích hoàn toàn bằng TIẾNG VIỆT, giữ nguyên các từ vựng/cụm từ/thuật ngữ tiếng Anh.
+2. Trường "errorType" CHỈ ĐƯỢC CHỌN ĐÚNG 1 TRONG CÁC TỪ KHÓA SAU (tuyệt đối không tự tạo từ khóa mới):
+${allowedTypes.map(t => `- "${t}"`).join('\n')}
+3. Trả về JSON hợp lệ theo đúng schema sau:
+{
+  "questionType": "Dạng câu hỏi cụ thể",
+  "questionNumber": "Số câu (nếu xác định được)",
+  "myAnswer": "Đáp án của học viên",
+  "correctAnswer": "Đáp án đúng",
+  "errorType": "1 trong các từ khóa quy định ở trên",
+  "lesson": "Bài học rút ra thật ngắn gọn, sắc bén (1-3 câu) chỉ rõ trọng tâm sai và từ vựng B2-C2 hoặc cặp paraphrase bị đánh lừa",
+  "trapAnalysis": "Phân tích chi tiết nguyên nhân sai, bẫy logic / distractor / vị trí thông tin trong bài",
+  "paraphraseTable": "Danh sách cặp từ đồng nghĩa / Paraphrase và từ vựng B2-C2 cần học (dạng: Từ trong câu hỏi = Từ trong bài [nghĩa tiếng Việt])",
+  "remedy": "Hành động khắc phục cụ thể cho lần làm bài sau"
+}`;
+
+        const parts = [{ text: prompt }];
+        for (const dataUrl of rlImages) {
+          const [meta, b64] = dataUrl.split(',');
+          const mime = meta.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+          parts.push({ inline_data: { mime_type: mime, data: b64 } });
+        }
+
+        const res = await callGemini(parts, true);
+        const pickedType = allowedTypes.includes(res.errorType) ? res.errorType : allowedTypes[0];
+
+        const item = {
+          id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          createdAt: Date.now(),
+          skill, date, source,
+          questionType: qType || res.questionType || '',
+          questionNumber: res.questionNumber || '',
+          myAnswer: myAns || res.myAnswer || '',
+          correctAnswer: correctAns || res.correctAnswer || '',
+          errorType: pickedType,
+          lesson: res.lesson || '',
+          trapAnalysis: res.trapAnalysis || '',
+          paraphraseTable: res.paraphraseTable || '',
+          remedy: res.remedy || '',
+          rawContext: rawText,
+          images: [...rlImages],
+          status: 'Cần xem lại',
+          chat: []
+        };
+
+        await dbPut(item);
+        await refreshCache();
+        clearRLForm();
+        showToast('AI đã phân tích xong & lưu vào Kho lỗi sai!');
+        switchView('log');
+        openDetail(item.id);
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 4500);
+      } finally {
+        btn.disabled = false;
+        loading.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       9. WRITING MODULE (TIMER + GENERATE PROMPT + GRADE + EXTRACT MISTAKES)
+    ===================================================================== */
+    let wSeconds = 40 * 60;
+    let wInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function setWritingTimer(mins) {
+      clearInterval(wInterval);
+      wInterval = null;
+      wSeconds = mins * 60;
+      document.getElementById('wTimerDisplay').textContent = formatTime(wSeconds);
+      document.getElementById('btnWTimerToggle').textContent = '▶ Bắt đầu';
+    }
+
+    async function genWritingPrompt() {
+      const task = document.getElementById('wTaskType').value;
+      const hint = document.getElementById('wTopicHint').value.trim();
+      const btn = document.getElementById('btnGenWritingPrompt');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang tạo...';
+      try {
+        const prompt = `Tạo 1 đề thi IELTS Writing ${task} chuẩn đề thi thật Cambridge${hint ? ` về chủ đề: ${hint}` : ''}. Chỉ trả về nguyên văn đề bài bằng tiếng Anh, không cần lời mở đầu hay giải thích.`;
+        const text = await callGemini([{ text: prompt }], false);
+        document.getElementById('wPrompt').value = text.trim();
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 4000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🎲 AI Tạo Đề Mới';
+      }
+    }
+
+    let lastWritingMistakes = [];
+
+    async function gradeWriting() {
+      const task = document.getElementById('wTaskType').value;
+      const wPrompt = document.getElementById('wPrompt').value.trim();
+      const essay = document.getElementById('wEssay').value.trim();
+      if (!essay) { showToast('Hãy viết bài trước khi nộp.'); return; }
+
+      const btn = document.getElementById('btnGradeWriting');
+      const loading = document.getElementById('wLoadingMsg');
+      btn.disabled = true;
+      loading.classList.remove('hidden');
+
+      try {
+        const prompt = `Đóng vai giám khảo IELTS Writing chấm bài nghiêm khắc và chi tiết. Giải thích bằng TIẾNG VIỆT (giữ nguyên câu/từ tiếng Anh).
+Loại bài: ${task}
+Đề bài: ${wPrompt || '(Không cung cấp)'}
+Bài làm của học viên:
+"""
+${essay}
+"""
+
+Trả về JSON theo đúng cấu trúc:
+{
+  "overallBand": "VD: 6.5",
+  "criteria": {
+    "TR_TA": "Nhận xét ngắn gọn + điểm ước lượng",
+    "CC": "Nhận xét ngắn gọn + điểm ước lượng",
+    "LR": "Nhận xét ngắn gọn + điểm ước lượng",
+    "GRA": "Nhận xét ngắn gọn + điểm ước lượng"
+  },
+  "overallFeedback": "Nhận xét tổng quan ngắn gọn về điểm mạnh & điểm yếu lớn nhất",
+  "mistakes": [
+    {
+      "myAnswer": "Đoạn/câu sai nguyên văn trong bài",
+      "correctAnswer": "Cách sửa tự nhiên band 7.5–8.0+",
+      "errorType": "CHỈ CHỌN 1 TRONG 4: Task Response / Achievement | Coherence & Cohesion | Lexical Resource (Từ vựng) | Grammatical Range & Accuracy (Ngữ pháp)",
+      "lesson": "Bài học ngắn gọn + từ vựng/collocation B2-C2 thay thế",
+      "trapAnalysis": "Giải thích chi tiết vì sao cách viết cũ bị trừ điểm",
+      "paraphraseTable": "Cụm từ cũ -> Cụm từ nâng cấp C1-C2 [nghĩa]",
+      "remedy": "Cách tránh lặp lại lỗi này"
+    }
+  ]
+}`;
+
+        const res = await callGemini([{ text: prompt }], true);
+        lastWritingMistakes = (res.mistakes || []).map(item => ({
+          ...item,
+          skill: 'Writing',
+          date: todayISO(),
+          source: `Writing ${task}: ${(wPrompt || 'Bài viết tự do').slice(0, 48)}`,
+          questionType: task,
+          rawContext: `Đề bài: ${wPrompt}\n\nBài viết:\n${essay}`
+        }));
+
+        const area = document.getElementById('wResultArea');
+        area.classList.remove('hidden');
+        area.innerHTML = `
+          <div class="eval-card">
+            <div class="flex-row" style="justify-content:space-between;">
+              <strong style="font-family:var(--font-pixel);font-size:13px;">KẾT QUẢ CHẤM WRITING — BAND ƯỚC LƯỢNG: ${escapeHtml(res.overallBand || '—')}</strong>
+              ${lastWritingMistakes.length ? `<button class="btn btn-sm btn-green" onclick="saveAllExtracted('writing')">💾 Lưu tất cả (${lastWritingMistakes.length} lỗi) vào Kho</button>` : ''}
+            </div>
+            <p class="mt-2">${escapeHtml(res.overallFeedback || '')}</p>
+            <div class="grid-2 mt-3">
+              <div class="detail-box"><div class="detail-label">Task Response / Achievement</div>${escapeHtml(res.criteria?.TR_TA || '')}</div>
+              <div class="detail-box"><div class="detail-label">Coherence &amp; Cohesion</div>${escapeHtml(res.criteria?.CC || '')}</div>
+              <div class="detail-box"><div class="detail-label">Lexical Resource</div>${escapeHtml(res.criteria?.LR || '')}</div>
+              <div class="detail-box"><div class="detail-label">Grammatical Range &amp; Accuracy</div>${escapeHtml(res.criteria?.GRA || '')}</div>
+            </div>
+            <div class="detail-label mt-3">CÁC LỖI SAI ĐÃ BÓC TÁCH (${lastWritingMistakes.length})</div>
+            ${lastWritingMistakes.map((mk, idx) => `
+              <div class="mistake-extract-item" id="w-mk-${idx}">
+                <div style="flex:1;min-width:240px;">
+                  <span class="badge badge-writing">${escapeHtml(mk.errorType)}</span>
+                  <div class="mt-2"><span class="ans-wrong">${escapeHtml(mk.myAnswer)}</span> → <span class="ans-right">${escapeHtml(mk.correctAnswer)}</span></div>
+                  <div class="muted mt-2">${escapeHtml(mk.lesson)}</div>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="saveSingleExtracted('writing', ${idx}, this)">+ Lưu lỗi</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 4500);
+      } finally {
+        btn.disabled = false;
+        loading.classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       10. SPEAKING MODULE (RECORDER + MULTIMODAL AUDIO GRADING + TRANSCRIPT)
+    ===================================================================== */
+    let sSeconds = 120;
+    let sInterval = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedAudioDataUrl = null;
+    let recordedMimeType = 'audio/webm';
+    let lastSpeakingMistakes = [];
+
+    function setSpeakingTimer(secs) {
+      clearInterval(sInterval);
+      sInterval = null;
+      sSeconds = secs;
+      document.getElementById('sTimerDisplay').textContent = formatTime(sSeconds);
+      document.getElementById('btnSTimerToggle').textContent = '▶ Bắt đầu';
+    }
+
+    async function genSpeakingPrompt() {
+      const part = document.getElementById('sPart').value;
+      const hint = document.getElementById('sTopicHint').value.trim();
+      const btn = document.getElementById('btnGenSpeakingPrompt');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang tạo...';
+      try {
+        const prompt = `Tạo 1 đề thi IELTS Speaking ${part} chuẩn đề thi thật${hint ? ` về chủ đề: ${hint}` : ''}. Nếu là Part 2 hãy ghi rõ Cue Card và các gợi ý gạch đầu dòng; nếu Part 1/3 hãy cho 3-4 câu hỏi liên quan. Chỉ trả về đề bằng tiếng Anh.`;
+        const text = await callGemini([{ text: prompt }], false);
+        document.getElementById('sPrompt').value = text.trim();
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 4000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🎲 AI Tạo Đề Speaking';
+      }
+    }
+
+    function pickAudioMimeType() {
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c)) return c;
+      }
+      return '';
+    }
+
+    async function startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mime = pickAudioMimeType();
+        mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        recordedMimeType = (mediaRecorder.mimeType || mime || 'audio/webm').split(';')[0];
+        audioChunks = [];
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(audioChunks, { type: recordedMimeType });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            recordedAudioDataUrl = reader.result;
+            const player = document.getElementById('sAudioPlayer');
+            player.src = recordedAudioDataUrl;
+            document.getElementById('sAudioPreviewWrap').classList.remove('hidden');
+            document.getElementById('btnGradeSpeaking').disabled = false;
+            document.getElementById('recStatus').textContent = 'Đã ghi âm xong! Bạn có thể nghe lại hoặc bấm AI chấm bài.';
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        document.getElementById('btnRecStart').disabled = true;
+        document.getElementById('btnRecStop').disabled = false;
+        document.getElementById('recStatus').innerHTML = '<span class="rec-dot"></span> Đang ghi âm... Hãy nói câu trả lời của bạn.';
+      } catch (err) {
+        showToast('Không mở được Micro: ' + err.message + ' (Đảm bảo truy cập qua HTTPS)', 5000);
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      document.getElementById('btnRecStart').disabled = false;
+      document.getElementById('btnRecStop').disabled = true;
+    }
+
+    async function gradeSpeaking() {
+      if (!recordedAudioDataUrl) { showToast('Bạn chưa ghi âm bài nói.'); return; }
+      const part = document.getElementById('sPart').value;
+      const sPrompt = document.getElementById('sPrompt').value.trim();
+      const btn = document.getElementById('btnGradeSpeaking');
+      const loading = document.getElementById('sLoadingMsg');
+      btn.disabled = true;
+      loading.classList.remove('hidden');
+
+      try {
+        const b64 = recordedAudioDataUrl.split(',')[1];
+        const prompt = `Đóng vai giám khảo IELTS Speaking. Hãy NGHE TRỰC TIẾP file âm thanh đính kèm của học viên trả lời cho đề bài dưới đây, chép lại nguyên văn transcript, đánh giá cả phát âm/ngữ điệu/độ trôi chảy (từ âm thanh) lẫn từ vựng/ngữ pháp (từ transcript), và giải thích bằng TIẾNG VIỆT (giữ nguyên từ/câu tiếng Anh).
+Phần thi: ${part}
+Đề bài: ${sPrompt || '(Không cung cấp)'}
+
+Trả về JSON theo đúng cấu trúc:
+{
+  "overallBand": "VD: 6.5",
+  "transcript": "Chép nguyên văn lời học viên đã nói (giữ cả ngập ngừng nếu đáng chú ý)",
+  "pronunciationNotes": "Đánh giá chi tiết phát âm âm cuối, trọng âm, nối âm, ngữ điệu dựa trên file âm thanh nghe được",
+  "fluencyNotes": "Đánh giá độ trôi chảy, tốc độ, ngập ngừng, tự sửa",
+  "mistakes": [
+    {
+      "myAnswer": "Từ/cụm phát âm sai hoặc câu nói sai nguyên văn",
+      "correctAnswer": "Cách phát âm (IPA) hoặc cách diễn đạt sửa lại tự nhiên band 7.5–8.0+",
+      "errorType": "CHỈ CHỌN 1 TRONG 4: Phát âm & Ngữ điệu (Pronunciation) | Độ trôi chảy (Fluency) | Từ vựng (Lexical Resource) | Ngữ pháp (Grammar)",
+      "lesson": "Bài học ngắn gọn, sắc bén + từ vựng/cách phát âm cần nhớ",
+      "trapAnalysis": "Giải thích chi tiết lỗi sai khi nói",
+      "paraphraseTable": "Cách diễn đạt cũ -> Cách diễn đạt nâng cấp tự nhiên hơn",
+      "remedy": "Cách luyện khắc phục cụ thể"
+    }
+  ]
+}`;
+
+        const parts = [
+          { text: prompt },
+          { inline_data: { mime_type: recordedMimeType, data: b64 } }
+        ];
+
+        const res = await callGemini(parts, true);
+        lastSpeakingMistakes = (res.mistakes || []).map(item => ({
+          ...item,
+          skill: 'Speaking',
+          date: todayISO(),
+          source: `Speaking ${part}: ${(sPrompt || 'Luyện nói').slice(0, 48)}`,
+          questionType: part,
+          rawContext: `Đề bài: ${sPrompt}\n\nTranscript:\n${res.transcript || ''}`,
+          audioDataUrl: recordedAudioDataUrl
+        }));
+
+        const area = document.getElementById('sResultArea');
+        area.classList.remove('hidden');
+        area.innerHTML = `
+          <div class="eval-card">
+            <div class="flex-row" style="justify-content:space-between;">
+              <strong style="font-family:var(--font-pixel);font-size:13px;">KẾT QUẢ SPEAKING — BAND ƯỚC LƯỢNG: ${escapeHtml(res.overallBand || '—')}</strong>
+              ${lastSpeakingMistakes.length ? `<button class="btn btn-sm btn-green" onclick="saveAllExtracted('speaking')">💾 Lưu tất cả (${lastSpeakingMistakes.length} lỗi) vào Kho</button>` : ''}
+            </div>
+            <div class="detail-box mt-3">
+              <div class="detail-label">TRANSCRIPT (AI CHÉP LẠI TỪ BẢN GHI ÂM)</div>
+              <div style="white-space:pre-wrap;">${escapeHtml(res.transcript || '')}</div>
+            </div>
+            <div class="grid-2">
+              <div class="detail-box"><div class="detail-label">PHÁT ÂM &amp; NGỮ ĐIỆU (NGHE TRỰC TIẾP)</div>${escapeHtml(res.pronunciationNotes || '')}</div>
+              <div class="detail-box"><div class="detail-label">ĐỘ TRÔI CHẢY (FLUENCY)</div>${escapeHtml(res.fluencyNotes || '')}</div>
+            </div>
+            <div class="detail-label mt-3">CÁC LỖI SAI ĐÃ BÓC TÁCH (${lastSpeakingMistakes.length})</div>
+            ${lastSpeakingMistakes.map((mk, idx) => `
+              <div class="mistake-extract-item" id="s-mk-${idx}">
+                <div style="flex:1;min-width:240px;">
+                  <span class="badge badge-speaking">${escapeHtml(mk.errorType)}</span>
+                  <div class="mt-2"><span class="ans-wrong">${escapeHtml(mk.myAnswer)}</span> → <span class="ans-right">${escapeHtml(mk.correctAnswer)}</span></div>
+                  <div class="muted mt-2">${escapeHtml(mk.lesson)}</div>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="saveSingleExtracted('speaking', ${idx}, this)">+ Lưu lỗi</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } catch (err) {
+        showToast('Lỗi: ' + err.message, 4500);
+      } finally {
+        btn.disabled = false;
+        loading.classList.add('hidden');
+      }
+    }
+
+    async function saveSingleExtracted(kind, idx, btnEl) {
+      const arr = kind === 'writing' ? lastWritingMistakes : lastSpeakingMistakes;
+      const src = arr[idx];
+      if (!src) return;
+      const allowed = ERROR_TYPES[src.skill];
+      const item = {
+        id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        createdAt: Date.now(),
+        skill: src.skill,
+        date: src.date,
+        source: src.source,
+        questionType: src.questionType,
+        questionNumber: '',
+        myAnswer: src.myAnswer || '',
+        correctAnswer: src.correctAnswer || '',
+        errorType: allowed.includes(src.errorType) ? src.errorType : allowed[0],
+        lesson: src.lesson || '',
+        trapAnalysis: src.trapAnalysis || '',
+        paraphraseTable: src.paraphraseTable || '',
+        remedy: src.remedy || '',
+        rawContext: src.rawContext || '',
+        images: [],
+        audioDataUrl: src.audioDataUrl || null,
+        status: 'Cần xem lại',
+        chat: []
+      };
+      await dbPut(item);
+      await refreshCache();
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '✓ Đã lưu'; }
+      showToast('Đã lưu lỗi vào Kho lỗi sai!');
+    }
+
+    async function saveAllExtracted(kind) {
+      const arr = kind === 'writing' ? lastWritingMistakes : lastSpeakingMistakes;
+      for (let i = 0; i < arr.length; i++) {
+        const btn = document.querySelector(`#${kind === 'writing' ? 'w' : 's'}-mk-${i} button`);
+        if (btn && !btn.disabled) await saveSingleExtracted(kind, i, btn);
+      }
+      showToast(`Đã lưu toàn bộ ${arr.length} lỗi vào Kho!`);
+    }
+
+    /* =====================================================================
+       11. EXPORT / IMPORT JSON BACKUP (CÁCH 1 SYNC)
+    ===================================================================== */
+    async function exportBackup() {
+      const all = await dbGetAll();
+      const payload = {
+        app: 'IELTS_LOG_8BIT',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        mistakes: all
+      };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ielts-log-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Đã xuất ${all.length} lỗi sai ra file backup!`);
+    }
+
+    async function importBackup(file) {
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const list = Array.isArray(data) ? data : data.mistakes;
+        if (!Array.isArray(list)) throw new Error('File không đúng định dạng backup.');
+        for (const item of list) {
+          if (item && item.id) await dbPut(item);
+        }
+        await refreshCache();
+        showToast(`Đã nhập và gộp thành công ${list.length} lỗi sai!`);
+      } catch (err) {
+        showToast('Lỗi nhập file: ' + err.message, 4500);
+      }
+    }
+
+    /* =====================================================================
+       12. EVENT LISTENERS & INIT
+    ===================================================================== */
+    async function init() {
+      await openDB();
+      const cfg = getConfig();
+      applyTheme(cfg.theme);
+      document.getElementById('cfgApiKey').value = cfg.apiKey;
+      document.getElementById('cfgModel').value = cfg.model;
+      document.getElementById('rlDate').value = todayISO();
+
+      populateErrorTypeFilter();
+      await refreshCache();
+
+      // Main Nav
+      document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+
+      // Skill sub-tabs
+      document.querySelectorAll('#logSkillTabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSkillFilter = btn.dataset.skill;
+          document.querySelectorAll('#logSkillTabs button').forEach(b => b.classList.remove('btn-primary'));
+          btn.classList.add('btn-primary');
+          populateErrorTypeFilter();
+          renderTable();
+        });
+      });
+
+      // Filters
+      ['filterSearch', 'filterErrorType', 'filterStatus', 'filterDate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderTable);
+        document.getElementById(id).addEventListener('change', renderTable);
+      });
+
+      // Theme & Settings
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+      document.getElementById('btnOpenSettings').addEventListener('click', () => openModal('settingsModal'));
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        localStorage.setItem('ielts8_apiKey', document.getElementById('cfgApiKey').value.trim());
+        localStorage.setItem('ielts8_model', document.getElementById('cfgModel').value);
+        closeModal('settingsModal');
+        showToast('Đã lưu cài đặt AI!');
+      });
+
+      // Export / Import / Nuke
+      document.getElementById('btnExportQuick').addEventListener('click', exportBackup);
+      document.getElementById('btnImportQuick').addEventListener('click', () => document.getElementById('importFileInput').click());
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        if (e.target.files?.[0]) importBackup(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('btnNukeAll').addEventListener('click', async () => {
+        if (confirm('Bạn chắc chắn muốn xóa TOÀN BỘ lỗi sai trên thiết bị này?')) {
+          await dbClear();
+          await refreshCache();
+          closeModal('settingsModal');
+          showToast('Đã xóa toàn bộ dữ liệu.');
+        }
+      });
+
+      // Detail modal status & delete
+      document.getElementById('dStatusSelect').addEventListener('change', async (e) => {
+        const m = mistakesCache.find(x => x.id === currentDetailId);
+        if (!m) return;
+        m.status = e.target.value;
+        await dbPut(m);
+        await refreshCache();
+        showToast('Đã cập nhật trạng thái: ' + m.status);
+      });
+      document.getElementById('btnDeleteMistake').addEventListener('click', async () => {
+        if (!currentDetailId) return;
+        if (confirm('Xóa lỗi sai này khỏi kho?')) {
+          await dbDelete(currentDetailId);
+          closeModal('detailModal');
+          await refreshCache();
+          showToast('Đã xóa lỗi sai.');
+        }
+      });
+
+      // RL Dropzone + Paste
+      const dz = document.getElementById('rlDropzone');
+      const fileInp = document.getElementById('rlImageInput');
+      dz.addEventListener('click', () => fileInp.click());
+      fileInp.addEventListener('change', (e) => { handleRLFiles(e.target.files); e.target.value = ''; });
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        handleRLFiles(e.dataTransfer.files);
+      });
+      window.addEventListener('paste', (e) => {
+        if (document.getElementById('view-rl').classList.contains('hidden')) return;
+        const items = e.clipboardData?.items || [];
+        const imgs = [];
+        for (const it of items) {
+          if (it.type.startsWith('image/')) imgs.push(it.getAsFile());
+        }
+        if (imgs.length) {
+          e.preventDefault();
+          handleRLFiles(imgs);
+          showToast(`Đã dán ${imgs.length} ảnh từ bộ nhớ tạm!`);
+        }
+      });
+
+      document.getElementById('btnAnalyzeRL').addEventListener('click', () => saveRL(true));
+      document.getElementById('btnSaveManualRL').addEventListener('click', () => saveRL(false));
+      document.getElementById('btnClearRL').addEventListener('click', clearRLForm);
+
+      // Writing
+      document.getElementById('wEssay').addEventListener('input', (e) => {
+        const words = e.target.value.trim() ? e.target.value.trim().split(/\s+/).length : 0;
+        document.getElementById('wWordCount').textContent = `${words} từ`;
+      });
+      document.getElementById('btnWTimerToggle').addEventListener('click', (e) => {
+        if (wInterval) {
+          clearInterval(wInterval); wInterval = null;
+          e.target.textContent = '▶ Tiếp tục';
+        } else {
+          e.target.textContent = '⏸ Tạm dừng';
+          wInterval = setInterval(() => {
+            if (wSeconds > 0) {
+              wSeconds--;
+              document.getElementById('wTimerDisplay').textContent = formatTime(wSeconds);
+            } else {
+              clearInterval(wInterval); wInterval = null;
+              showToast('Hết giờ Writing!');
+            }
+          }, 1000);
+        }
+      });
+      document.getElementById('btnWTimerReset').addEventListener('click', () => setWritingTimer(40));
+      document.getElementById('btnGenWritingPrompt').addEventListener('click', genWritingPrompt);
+      document.getElementById('btnGradeWriting').addEventListener('click', gradeWriting);
+      document.getElementById('btnClearWriting').addEventListener('click', () => {
+        document.getElementById('wEssay').value = '';
+        document.getElementById('wWordCount').textContent = '0 từ';
+        document.getElementById('wResultArea').classList.add('hidden');
+      });
+
+      // Speaking
+      document.getElementById('btnSTimerToggle').addEventListener('click', (e) => {
+        if (sInterval) {
+          clearInterval(sInterval); sInterval = null;
+          e.target.textContent = '▶ Tiếp tục';
+        } else {
+          e.target.textContent = '⏸ Tạm dừng';
+          sInterval = setInterval(() => {
+            if (sSeconds > 0) {
+              sSeconds--;
+              document.getElementById('sTimerDisplay').textContent = formatTime(sSeconds);
+            } else {
+              clearInterval(sInterval); sInterval = null;
+              showToast('Hết giờ Speaking!');
+            }
+          }, 1000);
+        }
+      });
+      document.getElementById('btnSTimerReset').addEventListener('click', () => setSpeakingTimer(120));
+      document.getElementById('btnGenSpeakingPrompt').addEventListener('click', genSpeakingPrompt);
+      document.getElementById('btnRecStart').addEventListener('click', startRecording);
+      document.getElementById('btnRecStop').addEventListener('click', stopRecording);
+      document.getElementById('btnGradeSpeaking').addEventListener('click', gradeSpeaking);
+
+      // Close modal on backdrop click
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
